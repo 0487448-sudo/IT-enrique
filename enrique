@@ -1,0 +1,133 @@
+using System;
+
+class GameSuite 
+{
+	static void Main(string[] args)
+	{ 
+		bool running = true;
+		while (running)
+		{
+			Console.Clear();
+			Console.WriteLine("---MULTI-GAME CONSOLE SUITE ---");
+			Console.WriteLine("1. Naughts and Crosses (PVP)");
+			Console.WriteLine("2. Rock, Paper, Scissors (PvC)");
+			Console.WriteLine("3. Exit");
+			Console.Write("\nSelect an option: ");
+			string choice = Console.ReadLine();
+			switch (choice)
+			{
+				case "1":
+					PlayNC();
+					break;
+				case "2":
+				    PlayRPS();
+					break;
+				case "3": 
+					running=false;
+					break;
+				default:
+					Console.WriteLine("Invalid selection. Press any key to try again.");
+					Console.ReadKey();
+					break;
+			}
+		}
+	}					
+	public static void PlayNC()
+	
+		 
+		 {
+			 string[,] letters = {{"1", "2", "3"},
+								  {"4", "5", "6"},
+								  {"7", "8", "9"}
+								 };
+			 for (int i = 0; i < 3; i++)
+			 { 
+				 string res =""; 
+				 for (int j = 0; j < 3; j++)
+				 {
+					 res += letters[i, j] + "|";
+				 }
+				 Console.WriteLine("------");
+				 Console.WriteLine(res); 
+			     
+			 }
+		
+		
+
+	}
+	
+	
+
+	
+	static Random rand = new Random();
+	
+	public static void PlayRPS()
+	{
+		static int randomNumberGenerator()
+		{
+			Random rand = new Random();
+			int randomValue = rand.Next(1, 4);
+			return randomValue;
+		}
+			while (true)
+			{
+				int userInput;
+				Console.WriteLine("press 1 for rock, 2 for papers, and press 3 for scissors, and press 4 to be filipino impressed");
+				int.TryParse(Console.ReadLine(), out userInput);
+				Console.WriteLine($"The player chose {userInput}");
+				int computerInput = randomNumberGenerator();
+				Console.WriteLine($"The computer chose {computerInput}");
+				if (computerInput == userInput)
+				{
+					Console.WriteLine("It's a draw!");
+				}
+				else if (computerInput == 1 && userInput == 2)
+				{
+					Console.WriteLine("Player wins");
+				}
+				else if (computerInput == 2 && userInput == 1)
+				{
+					Console.WriteLine("Player loses");
+				}
+				else if (computerInput == 3 && userInput == 1)
+				{
+					Console.WriteLine("player loses");
+				}
+				else if (computerInput == 3 && userInput == 2)
+				{
+					Console.WriteLine("Player wins");
+				}
+				else if (computerInput == 1 && userInput == 3)
+				{
+					Console.WriteLine("Player loses 💀🥭😈");
+				}
+				else if (computerInput == 2 && userInput == 3)
+				{			
+					Console.WriteLine("Player GO BOOOOOOOOOOOOOOOM");
+				}
+				else if (computerInput == 1 && userInput == 4)
+				{
+					Console.Clear();
+					return;
+				}
+				else if (computerInput == 2 && userInput == 4)
+				{
+					Console.Clear();
+					return;
+				}
+				else if (computerInput == 3 && userInput == 4)
+				{
+					Console.Clear();
+					return; 
+				}
+				else
+				{	
+				Console.WriteLine("Please input a valid number");
+				}
+				
+			
+				}
+			}
+		}
+	
+ 	
